@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Singgah — Catatan Sastra, Lensa & Perjalanan</title>
+    
+    <!-- Google Fonts: Tipografi Klasik Serif & Sans-Serif Bersih -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: {
+                            light: '#F8F5EE',
+                            DEFAULT: '#F1ECE1',
+                            dark: '#E7E0D0',
+                            border: '#D6CCB9'
+                        },
+                        ink: {
+                            DEFAULT: '#2C241E',
+                            muted: '#665A4E',
+                            subtle: '#8C7E70'
+                        },
+                        terracotta: {
+                            DEFAULT: '#8C6239',
+                            hover: '#704D2B',
+                            light: '#F2E8DC'
+                        },
+                        antique: {
+                            gold: '#8C6239',
+                            light: '#F3ECE0'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"Lora"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'editorial': '0 4px 20px -2px rgba(44, 36, 30, 0.06)',
+                        'card': '0 2px 10px rgba(44, 36, 30, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tekstur Kertas Halus & Estetika Klasik */
+        body {
+            background-color: #F1ECE1;
+            color: #2C241E;
+            background-image: radial-gradient(rgba(140, 126, 112, 0.09) 1px, transparent 0);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+/* ... existing code ... -->
+        /* Drop cap untuk bacaan artikel/cerpen/traveling */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 3.75rem;
+            line-height: 0.82;
+            padding-top: 4px;
+            padding-right: 12px;
+            padding-left: 2px;
+            color: #8C6239;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-terracotta selection:text-paper-light">
+
+    <!-- Notifikasi Toast Klasik (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Masthead -->
+    <header class="bg-paper-light/95 backdrop-blur-sm border-b border-paper-border sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Bar Atas: Edisi & Tombol Aksi Utama -->
+            <div class="flex items-center justify-between py-3 sm:py-4 border-b border-paper-border/60">
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-ink-muted font-serif italic">
+                    <span class="hidden sm:inline">Arsip Pribadi &bull;</span>
+                    <span id="current-date-display">Edisi Sastra & Perjalanan</span>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Tombol Arsip JSON (Ekspor/Impor Cadangan Pribadi) -->
+                    <button onclick="openArchiveModal()" title="Kelola Cadangan Arsip" class="p-2 sm:px-3 sm:py-2 text-xs font-medium text-ink-muted hover:text-ink border border-paper-border rounded-lg hover:bg-paper-dark/60 transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                        <span class="hidden md:inline">Arsip</span>
+                    </button>
+
+                    <!-- Tombol Utama: Buat Tulisan -->
+                    <button onclick="openCategorySelector()" class="px-4 py-2 sm:px-5 sm:py-2.5 bg-terracotta hover:bg-terracotta-hover text-paper-light text-xs sm:text-sm font-medium rounded-lg shadow-sm transition flex items-center gap-2 active:scale-[0.99]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                        <span>Buat Tulisan</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Masthead / Judul Utama -->
+            <div class="py-6 sm:py-8 text-center border-b border-paper-border/60">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-antique-gold font-semibold mb-1.5">
+                    Majalah Sastra, Lensa &amp; Perjalanan
+                </p>
+                <a href="#" onclick="filterCategory('Semua'); return false;" class="inline-block">
+                    <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-ink">
+                        Ruang Singgah
+                    </h1>
+                </a>
+                <p class="font-serif italic text-xs sm:text-sm text-ink-muted mt-2 max-w-xl mx-auto">
+                    “Menyapa kisah dari sudut pandang yang berbeda—merawat aksara, rasa, dan jejak perjalanan.”
+                </p>
+            </div>
+
+            <!-- Navigasi Bagan (Artikel, Puisi, Cerpen, Fotografi, Traveling) -->
+            <nav aria-label="Kategori Karya" class="py-3 overflow-x-auto">
+                <ul id="category-nav" class="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 min-w-max px-1">
+                    <!-- Dirender dinamis oleh JavaScript -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Tajuk Bagan Aktif -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-paper-border">
+            <div>
+                <span id="section-eyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">
+                    Seluruh Koleksi
+                </span>
+                <h2 id="section-title" class="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">
+                    Semua Ruang
+                </h2>
+                <p id="section-desc" class="font-serif text-sm sm:text-base text-ink-muted mt-1.5 max-w-2xl">
+                    Seluruh catatan, puisi, cerpen, rekaman lensa, dan jejak perjalanan karya Zunnoon Cakrabuana.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3 self-start sm:self-end">
+                <span id="works-counter" class="text-xs font-serif italic text-ink-muted bg-paper-dark/60 px-3 py-1.5 rounded-full border border-paper-border">
+                    0 Karya Tersimpan
+                </span>
+            </div>
+        </div>
+
+        <!-- Area Daftar Karya / Empty State (Tanpa Dummy Content) -->
+        <section id="works-container" aria-live="polite" class="min-h-[340px]">
+            <!-- Dirender dinamis oleh JavaScript -->
+        </section>
+
+        <!-- Bagian Tentang Ruang Singgah & Profil Founder (Zunnoon Cakrabuana) -->
+        <section id="about-founder" class="mt-16 sm:mt-24 pt-12 border-t-2 border-paper-border">
+            <div class="bg-paper-light border border-paper-border rounded-2xl p-6 sm:p-10 shadow-editorial">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    
+                    <!-- Bingkai Foto Profil Founder (Kosong / Siap Diunggah Sendiri) -->
+                    <div class="lg:col-span-4 flex flex-col items-center">
+                        <div class="relative group w-48 h-56 sm:w-56 sm:h-64 rounded-xl bg-paper-dark border-2 border-dashed border-antique-gold/60 p-2 shadow-inner flex flex-col items-center justify-center overflow-hidden transition hover:border-terracotta">
+                            
+                            <!-- Gambar Profil (Tersembunyi jika belum diunggah) -->
+                            <img id="founder-photo-img" src="" alt="Foto Profil Zunnoon Cakrabuana" class="hidden w-full h-full object-cover rounded-lg">
+                            
+                            <!-- Placeholder Klasik Tanpa Gambar Stok -->
+                            <div id="founder-photo-placeholder" class="w-full h-full rounded-lg bg-paper flex flex-col items-center justify-center text-center p-4">
+                                <div class="w-12 h-12 rounded-full bg-antique-light border border-antique-gold/40 flex items-center justify-center text-antique-gold mb-3">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-display text-base font-semibold text-ink">Bingkai Potret</span>
+                                <span class="text-[11px] font-serif italic text-ink-muted mt-1 leading-relaxed">
+                                    Belum ada potret terpasang.<br>Unggah foto pribadimu di sini.
+                                </span>
+                            </div>
+
+                            <!-- Overlay Tombol Unggah Foto Profil -->
+                            <label for="founder-photo-input" class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex flex-col items-center justify-center text-paper-light cursor-pointer p-4 text-center rounded-xl">
+                                <svg class="w-6 h-6 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                <span class="text-xs font-medium">Unggah Foto Pribadi</span>
+                            </label>
+                            <input type="file" id="founder-photo-input" accept="image/*" class="hidden" onchange="handleFounderPhotoUpload(event)">
+                        </div>
+
+                        <div class="mt-3 flex items-center gap-3">
+                            <label for="founder-photo-input" class="text-xs text-terracotta hover:text-terracotta-hover font-medium underline underline-offset-4 cursor-pointer">
+                                Pilih Potret
+                            </label>
+                            <button id="remove-founder-photo-btn" onclick="removeFounderPhoto()" class="hidden text-xs text-ink-muted hover:text-red-700 underline underline-offset-4">
+                                Hapus Foto
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Narasi Tentang Ruang Singgah & Pendiri -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-antique-light border border-antique-gold/30 text-antique-gold text-xs font-medium">
+                                <span>Tentang Pendiri &amp; Ruang Singgah</span>
+                            </div>
+                            <button id="edit-bio-toggle-btn" onclick="toggleFounderBioEditor()" class="text-xs font-medium text-terracotta hover:text-terracotta-hover underline underline-offset-4">
+                                Sunting Bio Singkat
+                            </button>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+                                Zunnoon Cakrabuana
+                            </h3>
+                            <p class="text-xs uppercase tracking-[0.18em] text-ink-muted font-semibold mt-1">
+                                Founder &amp; Penulis Utama — Ruang Singgah
+                            </p>
+                        </div>
+
+                        <!-- Tampilan Bio Singkat (Dapat Disunting Pribadi) -->
+                        <div id="founder-bio-display" class="font-serif text-sm sm:text-base text-ink/90 leading-relaxed space-y-3 pt-1">
+                            <p id="founder-bio-paragraph-1">
+                                <strong>Ruang Singgah</strong> lahir sebagai rumah bagi gagasan, karya sastra, rekaman lensa, serta catatan perjalanan yang memandang suatu daerah dan budaya dari sudut pandang yang berbeda. Setiap tulisan di sini dirangkai untuk memperkenalkan kekayaan cerita dan fakta-fakta menarik di balik tempat yang disinggahi.
+                            </p>
+                            <p id="founder-bio-paragraph-2" class="text-ink-muted italic">
+                                Saat ini, ruang ini menjadi arsip karya pribadi yang dibagikan secara khusus kepada lingkaran pembaca terdekat—sembari merawat harapan agar kelak tumbuh menjadi ruang baca terbuka yang hangat bagi banyak penikmat sastra dan pejalan.
+                            </p>
+                        </div>
+
+                        <!-- Form Edit Bio Singkat (Tersembunyi secara default) -->
+                        <div id="founder-bio-editor" class="hidden space-y-3 pt-1 bg-paper p-4 rounded-xl border border-paper-border">
+                            <div>
+                                <label for="bio-input-1" class="block text-[11px] uppercase tracking-wider font-semibold text-ink-muted mb-1">Paragraf Utama</label>
+                                <textarea id="bio-input-1" rows="3" class="w-full px-3 py-2 rounded-lg bg-paper-light border border-paper-border focus:border-terracotta focus:outline-none font-serif text-sm text-ink"></textarea>
+                            </div>
+                            <div>
+                                <label for="bio-input-2" class="block text-[11px] uppercase tracking-wider font-semibold text-ink-muted mb-1">Catatan Tambahan / Harapan</label>
+                                <textarea id="bio-input-2" rows="2" class="w-full px-3 py-2 rounded-lg bg-paper-light border border-paper-border focus:border-terracotta focus:outline-none font-serif italic text-sm text-ink"></textarea>
+                            </div>
+                            <div class="flex items-center justify-end gap-2">
+                                <button type="button" onclick="toggleFounderBioEditor(false)" class="px-3 py-1.5 rounded-lg border border-paper-border text-xs font-medium text-ink-muted hover:text-ink">
+                                    Batal
+                                </button>
+                                <button type="button" onclick="saveFounderBio()" class="px-4 py-1.5 rounded-lg bg-terracotta hover:bg-terracotta-hover text-paper-light text-xs font-medium">
+                                    Simpan Bio
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tautan Media Sosial Resmi: Instagram & YouTube (@ZunnAdventure) -->
+                        <div class="pt-1 flex flex-wrap items-center gap-3">
+                            <a href="https://instagram.com/ZunnAdventure" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-paper border border-paper-border hover:border-terracotta hover:bg-terracotta-light/40 text-ink text-xs sm:text-sm font-medium transition group">
+                                <svg class="w-4 h-4 text-terracotta" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Instagram: <strong class="group-hover:text-terracotta transition-colors">@ZunnAdventure</strong></span>
+                            </a>
+
+                            <a href="https://youtube.com/@ZunnAdventure" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-paper border border-paper-border hover:border-terracotta hover:bg-terracotta-light/40 text-ink text-xs sm:text-sm font-medium transition group">
+                                <svg class="w-4 h-4 text-terracotta" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>YouTube: <strong class="group-hover:text-terracotta transition-colors">ZunnAdventure</strong></span>
+                            </a>
+                        </div>
+
+                        <!-- Ringkasan 5 Bagan Ruang -->
+                        <div class="pt-4 border-t border-paper-border grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+                            <button onclick="filterCategory('Artikel')" class="p-2.5 rounded-lg bg-paper border border-paper-border hover:border-terracotta transition">
+                                <span class="block font-display font-bold text-base text-ink">Artikel</span>
+                                <span class="text-[11px] text-ink-muted">Esai &amp; Fakta</span>
+                            </button>
+                            <button onclick="filterCategory('Puisi')" class="p-2.5 rounded-lg bg-paper border border-paper-border hover:border-terracotta transition">
+                                <span class="block font-display font-bold text-base text-ink">Puisi</span>
+                                <span class="text-[11px] text-ink-muted">Bait &amp; Rasa</span>
+                            </button>
+                            <button onclick="filterCategory('Cerpen')" class="p-2.5 rounded-lg bg-paper border border-paper-border hover:border-terracotta transition">
+                                <span class="block font-display font-bold text-base text-ink">Cerpen</span>
+                                <span class="text-[11px] text-ink-muted">Kisah Fiksi</span>
+                            </button>
+                            <button onclick="filterCategory('Fotografi')" class="p-2.5 rounded-lg bg-paper border border-paper-border hover:border-terracotta transition">
+                                <span class="block font-display font-bold text-base text-ink">Fotografi</span>
+                                <span class="text-[11px] text-ink-muted">Bingkai Lensa</span>
+                            </button>
+                            <button onclick="filterCategory('Traveling')" class="col-span-2 sm:col-span-1 p-2.5 rounded-lg bg-paper border border-paper-border hover:border-terracotta transition">
+                                <span class="block font-display font-bold text-base text-ink">Traveling</span>
+                                <span class="text-[11px] text-ink-muted">POV Daerah</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Klasik -->
+    <footer class="bg-paper-light border-t border-paper-border py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-display text-xl font-bold text-ink">Ruang Singgah</p>
+                <p class="text-xs font-serif italic text-ink-muted mt-0.5">
+                    Karya &amp; Kurasi oleh Zunnoon Cakrabuana &bull;
+                    <a href="https://instagram.com/ZunnAdventure" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta underline underline-offset-2">IG @ZunnAdventure</a> &bull;
+                    <a href="https://youtube.com/@ZunnAdventure" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta underline underline-offset-2">YT ZunnAdventure</a>
+                </p>
+            </div>
+            <p class="text-xs text-ink-subtle">
+                &copy; <span id="footer-year"></span> Ruang Singgah. Seluruh hak cipta tulisan dan fotografi milik penulis.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: PILIH JENIS KARYA (LANGKAH PERTAMA SAAT KLIK 'BUAT TULISAN') -->
+    <!-- ===================================================================== -->
+    <div id="selector-modal" class="fixed inset-0 z-40 hidden bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-paper-light border border-paper-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl animate-fade-in my-auto">
+            <div class="flex items-start justify-between border-b border-paper-border pb-4">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Meja Tulis</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-0.5">Pilih Tema Karya</h3>
+                    <p class="font-serif text-sm text-ink-muted mt-1">Tentukan ruang mana yang ingin kamu isi dengan karyamu hari ini.</p>
+                </div>
+                <button onclick="closeModal('selector-modal')" class="p-2 text-ink-muted hover:text-ink rounded-lg hover:bg-paper-dark transition" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="mt-6 space-y-5">
+                <!-- Kelompok 1: Karya Fiksi -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest text-antique-gold font-semibold mb-2.5 flex items-center gap-2">
+                        <span>I. Karya Fiksi</span>
+                        <span class="h-px bg-paper-border flex-grow"></span>
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="openEditor('Puisi')" class="text-left p-4 rounded-xl bg-paper border border-paper-border hover:border-terracotta hover:bg-terracotta-light/30 transition group">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xl font-bold text-ink group-hover:text-terracotta">Puisi</span>
+                                <span class="text-xs text-ink-subtle group-hover:text-terracotta">&rarr;</span>
+                            </div>
+                            <p class="text-xs font-serif text-ink-muted mt-1">Untaian bait, rima, dan perenungan rasa dengan tata letak puitis.</p>
+                        </button>
+
+                        <button onclick="openEditor('Cerpen')" class="text-left p-4 rounded-xl bg-paper border border-paper-border hover:border-terracotta hover:bg-terracotta-light/30 transition group">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xl font-bold text-ink group-hover:text-terracotta">Cerpen</span>
+                                <span class="text-xs text-ink-subtle group-hover:text-terracotta">&rarr;</span>
+                            </div>
+                            <p class="text-xs font-serif text-ink-muted mt-1">Cerita pendek rekaan, tokoh, dan alur kehidupan yang berkesan.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kelompok 2: Sastra Nonfiksi -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest text-antique-gold font-semibold mb-2.5 flex items-center gap-2">
+                        <span>II. Sastra Nonfiksi</span>
+                        <span class="h-px bg-paper-border flex-grow"></span>
+                    </h4>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="openEditor('Artikel')" class="text-left p-4 rounded-xl bg-paper border border-paper-border hover:border-terracotta hover:bg-terracotta-light/30 transition group">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xl font-bold text-ink group-hover:text-terracotta">Artikel &amp; Esai</span>
+                                <span class="text-xs text-ink-subtle group-hover:text-terracotta">&rarr;</span>
+                            </div>
+                            <p class="text-xs font-serif text-ink-muted mt-1">Ulasan pemikiran, budaya, literasi, atau fakta-fakta menarik untuk pembaca umum.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kelompok 3: Visual & Perjalanan -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-widest text-antique-gold font-semibold mb-2.5 flex items-center gap-2">
+                        <span>III. Visual &amp; Perjalanan</span>
+                        <span class="h-px bg-paper-border flex-grow"></span>
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="openEditor('Fotografi')" class="text-left p-4 rounded-xl bg-paper border border-paper-border hover:border-terracotta hover:bg-terracotta-light/30 transition group">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xl font-bold text-ink group-hover:text-terracotta">Fotografi</span>
+                                <span class="text-xs text-ink-subtle group-hover:text-terracotta">&rarr;</span>
+                            </div>
+                            <p class="text-xs font-serif text-ink-muted mt-1">Karya potret pribadi lengkap dengan catatan cerita di balik bingkai.</p>
+                        </button>
+
+                        <button onclick="openEditor('Traveling')" class="text-left p-4 rounded-xl bg-paper border border-paper-border hover:border-terracotta hover:bg-terracotta-light/30 transition group">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xl font-bold text-ink group-hover:text-terracotta">Traveling (POV)</span>
+                                <span class="text-xs text-ink-subtle group-hover:text-terracotta">&rarr;</span>
+                            </div>
+                            <p class="text-xs font-serif text-ink-muted mt-1">Kisah daerah, budaya lokal, dan fakta unik dari sudut pandang berbeda.</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: EDITOR KARYA PRIBADI (MENULIS & MENGUNGGAH FOTO PRIBADI)      -->
+    <!-- ===================================================================== -->
+    <div id="editor-modal" class="fixed inset-0 z-40 hidden bg-ink/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-paper-light border border-paper-border rounded-2xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl animate-fade-in my-auto max-h-[92vh] overflow-y-auto">
+            
+            <!-- Header Editor -->
+            <div class="flex items-center justify-between border-b border-paper-border pb-4 mb-6">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="editor-category-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded bg-terracotta text-paper-light">Kategori</span>
+                        <span id="editor-mode-label" class="text-xs text-ink-muted">Karya Baru</span>
+                    </div>
+                    <h3 id="editor-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">Tulis Karya</h3>
+                </div>
+                <button onclick="closeModal('editor-modal')" class="p-2 text-ink-muted hover:text-ink rounded-lg hover:bg-paper-dark transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Form Editor -->
+            <form id="work-form" onsubmit="saveWork(event)" class="space-y-5">
+                <input type="hidden" id="work-id">
+                <input type="hidden" id="work-category">
+
+                <!-- Judul Karya -->
+                <div>
+                    <label for="work-title" class="block text-xs uppercase tracking-wider font-semibold text-ink mb-1.5">
+                        Judul Karya <span class="text-terracotta">*</span>
+                    </label>
+                    <input type="text" id="work-title" required placeholder="Tuliskan judul yang memikat..."
+                        class="w-full px-4 py-3 rounded-xl bg-paper border border-paper-border focus:border-terracotta focus:outline-none font-display text-xl sm:text-2xl text-ink placeholder:text-ink-subtle/60">
+                </div>
+
+                <!-- Subjudul / Ringkasan Singkat -->
+                <div>
+                    <label for="work-subtitle" class="block text-xs uppercase tracking-wider font-semibold text-ink mb-1.5">
+                        Subjudul / Ringkasan Singkat
+                    </label>
+                    <input type="text" id="work-subtitle" placeholder="Satu kalimat pengantar atau kutipan pembuka..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-paper border border-paper-border focus:border-terracotta focus:outline-none font-serif italic text-sm text-ink placeholder:text-ink-subtle/60">
+                </div>
+
+                <!-- Field Khusus TRAVELING: Daerah/Lokasi & Sudut Pandang (POV) -->
+                <div id="traveling-fields" class="hidden grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-antique-light/70 border border-antique-gold/30">
+                    <div>
+                        <label for="work-location" class="block text-xs uppercase tracking-wider font-semibold text-ink mb-1.5">
+                            Daerah / Lokasi &amp; Budaya <span class="text-terracotta">*</span>
+                        </label>
+                        <input type="text" id="work-location" placeholder="Contoh: Desa Wae Rebo, Flores"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-paper-light border border-paper-border focus:border-terracotta focus:outline-none text-sm text-ink">
+                    </div>
+                    <div>
+                        <label for="work-pov" class="block text-xs uppercase tracking-wider font-semibold text-ink mb-1.5">
+                            Sudut Pandang (POV) <span class="text-terracotta">*</span>
+                        </label>
+                        <input type="text" id="work-pov" placeholder="Contoh: Dari Mata Penenun Lokal / Jejak Sunyi Subuh"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-paper-light border border-paper-border focus:border-terracotta focus:outline-none text-sm text-ink">
+                    </div>
+                </div>
+
+                <!-- Field Khusus PUISI: Perataan Bait -->
+                <div id="poem-fields" class="hidden p-4 rounded-xl bg-paper border border-paper-border">
+                    <span class="block text-xs uppercase tracking-wider font-semibold text-ink mb-2">Tata Letak Bait Puisi</span>
+                    <div class="flex items-center gap-3">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-ink">
+                            <input type="radio" name="poem-align" value="left" checked class="accent-terracotta">
+                            <span>Rata Kiri (Klasik)</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-ink">
+                            <input type="radio" name="poem-align" value="center" class="accent-terracotta">
+                            <span>Rata Tengah (Simetris)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Unggah Foto Pribadi -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-ink">
+                            Unggah Foto Pribadi <span id="photo-requirement-label" class="text-ink-muted font-normal lowercase">(opsional)</span>
+                        </label>
+                        <button type="button" id="clear-work-photo-btn" onclick="clearWorkPhoto()" class="hidden text-xs text-red-700 hover:underline">
+                            Hapus Foto
+                        </button>
+                    </div>
+
+                    <div class="border-2 border-dashed border-paper-border hover:border-terracotta rounded-xl bg-paper p-4 transition">
+                        <!-- Preview Foto -->
+                        <div id="work-photo-preview-wrapper" class="hidden mb-3">
+                            <img id="work-photo-preview" src="" alt="Pratinjau Foto Karya" class="max-h-64 w-auto mx-auto rounded-lg shadow-sm object-contain">
+                            <input type="text" id="work-photo-caption" placeholder="Tambahkan keterangan foto (opsional)..."
+                                class="mt-2.5 w-full px-3 py-1.5 rounded-lg bg-paper-light border border-paper-border text-xs font-serif italic text-center text-ink-muted focus:outline-none focus:border-terracotta">
+                        </div>
+
+                        <!-- Area Pilih File -->
+                        <label for="work-photo-input" class="flex flex-col items-center justify-center py-3 cursor-pointer text-center">
+                            <svg class="w-7 h-7 text-antique-gold mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <span class="text-xs font-medium text-ink">Pilih foto dari perangkatmu</span>
+                            <span class="text-[11px] text-ink-muted mt-0.5">Mendukung JPG, PNG, WebP (Otomatis dioptimalkan untuk penyimpanan)</span>
+                        </label>
+                        <input type="file" id="work-photo-input" accept="image/*" class="hidden" onchange="handleWorkPhotoUpload(event)">
+                    </div>
+                </div>
+
+                <!-- Isi Tulisan / Narasi -->
+                <div>
+                    <label for="work-content" class="block text-xs uppercase tracking-wider font-semibold text-ink mb-1.5">
+                        <span id="content-field-label">Isi Tulisan</span> <span class="text-terracotta">*</span>
+                    </label>
+                    <textarea id="work-content" rows="10" required placeholder="Mulailah merangkai kata di sini..."
+                        class="w-full px-4 py-3.5 rounded-xl bg-paper border border-paper-border focus:border-terracotta focus:outline-none font-serif text-base leading-relaxed text-ink placeholder:text-ink-subtle/60"></textarea>
+                </div>
+
+                <!-- Tombol Simpan & Batal -->
+                <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-4 border-t border-paper-border">
+                    <button type="button" onclick="backToCategorySelector()" id="back-to-selector-btn" class="w-full sm:w-auto px-4 py-2.5 text-xs font-medium text-ink-muted hover:text-ink transition">
+                        &larr; Ganti Tema Karya
+                    </button>
+                    <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                        <button type="button" onclick="closeModal('editor-modal')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl border border-paper-border text-xs sm:text-sm font-medium text-ink hover:bg-paper-dark transition">
+                            Batal
+                        </button>
+                        <button type="submit" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-paper-light text-xs sm:text-sm font-medium shadow-sm transition">
+                            Terbitkan Karya
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: READER VIEW (TAMPILAN BACA PENUH & BERBAGI)                  -->
+    <!-- ===================================================================== -->
+    <div id="reader-modal" class="fixed inset-0 z-40 hidden bg-ink/70 backdrop-blur-xs overflow-y-auto p-2 sm:p-6">
+        <article class="bg-paper-light border border-paper-border rounded-2xl max-w-3xl w-full mx-auto my-4 sm:my-8 shadow-2xl overflow-hidden animate-fade-in">
+            
+            <!-- Toolbar Atas Reader -->
+            <div class="bg-paper border-b border-paper-border px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-10">
+                <button onclick="closeModal('reader-modal')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-ink-muted hover:text-ink transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span>Kembali ke Daftar</span>
+                </button>
+
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Tombol Salin Teks untuk Dibagikan ke Orang Terdekat -->
+                    <button onclick="copyWorkToShare()" class="px-3 py-1.5 rounded-lg bg-antique-light border border-antique-gold/40 text-ink hover:bg-antique-gold hover:text-paper-light text-xs font-medium transition flex items-center gap-1.5" title="Salin naskah untuk dibagikan via WhatsApp/Pesan">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                        <span>Salin Naskah</span>
+                    </button>
+
+                    <!-- Tombol Edit -->
+                    <button onclick="editCurrentWork()" class="px-3 py-1.5 rounded-lg bg-paper-light border border-paper-border text-ink hover:border-terracotta text-xs font-medium transition">
+                        Edit
+                    </button>
+
+                    <!-- Tombol Hapus (Dengan Konfirmasi Inline) -->
+                    <button id="reader-delete-btn" onclick="requestDeleteWork()" class="px-3 py-1.5 rounded-lg bg-paper-light border border-paper-border text-red-700 hover:bg-red-50 text-xs font-medium transition">
+                        Hapus
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Konfirmasi Hapus (Pengganti confirm() bawaan browser) -->
+            <div id="delete-confirm-bar" class="hidden bg-red-900 text-paper-light px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <span>Yakin ingin menghapus karya ini secara permanen dari Ruang Singgah?</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="cancelDeleteWork()" class="px-3 py-1 rounded bg-paper-light/20 hover:bg-paper-light/30 transition">Batal</button>
+                    <button onclick="confirmDeleteWork()" class="px-3 py-1 rounded bg-red-600 hover:bg-red-500 font-semibold transition">Ya, Hapus Karya</button>
+                </div>
+            </div>
+
+            <!-- Isi Artikel / Karya -->
+            <div id="reader-body" class="px-6 sm:px-12 py-8 sm:py-12">
+                <!-- Dirender dinamis oleh JavaScript -->
+            </div>
+
+            <!-- Footer Artikel -->
+            <div class="bg-paper border-t border-paper-border px-6 sm:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-terracotta text-paper-light font-display font-bold flex items-center justify-center text-lg">
+                        ZC
+                    </div>
+                    <div>
+                        <p class="text-xs text-ink-muted">Ditulis oleh</p>
+                        <p class="font-display font-bold text-base text-ink">Zunnoon Cakrabuana</p>
+                    </div>
+                </div>
+                <button onclick="copyWorkToShare()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-terracotta text-paper-light hover:bg-terracotta-hover text-xs font-medium transition">
+                    Salin &amp; Bagikan ke Pembaca Terdekat
+                </button>
+            </div>
+        </article>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: KELOLA ARSIP CADANGAN (EKSPOR / IMPOR JSON)                  -->
+    <!-- ===================================================================== -->
+    <div id="archive-modal" class="fixed inset-0 z-40 hidden bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-paper-light border border-paper-border rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between border-b border-paper-border pb-4">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-antique-gold font-semibold">Penyimpanan Pribadi</span>
+                    <h3 class="font-display text-2xl font-bold text-ink mt-0.5">Arsip &amp; Cadangan Karya</h3>
+                </div>
+                <button onclick="closeModal('archive-modal')" class="p-2 text-ink-muted hover:text-ink rounded-lg hover:bg-paper-dark transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-4 font-serif text-sm text-ink-muted leading-relaxed">
+                <p>
+                    Seluruh karya dan fotomu tersimpan secara pribadi di peramban (browser) perangkat ini. Kamu bisa mengunduh salinan arsipnya kapan saja agar tetap aman atau dipindahkan ke perangkat lain.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-sans">
+                    <button onclick="exportArchiveJSON()" class="p-4 rounded-xl bg-paper border border-paper-border hover:border-terracotta text-left transition group">
+                        <span class="block text-sm font-semibold text-ink group-hover:text-terracotta">Unduh Arsip (.JSON)</span>
+                        <span class="block text-xs text-ink-muted mt-1">Simpan seluruh tulisan &amp; foto ke file cadangan.</span>
+                    </button>
+
+                    <label for="import-archive-input" class="p-4 rounded-xl bg-paper border border-paper-border hover:border-terracotta text-left transition group cursor-pointer">
+                        <span class="block text-sm font-semibold text-ink group-hover:text-terracotta">Pulihkan Arsip (.JSON)</span>
+                        <span class="block text-xs text-ink-muted mt-1">Muat kembali karya dari file cadanganmu.</span>
+                        <input type="file" id="import-archive-input" accept=".json" class="hidden" onchange="importArchiveJSON(event)">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA APLIKASI JAVASCRIPT                                            -->
+    <!-- ===================================================================== -->
+    <script>
+        // Kunci Penyimpanan Lokal (Zero Dummy Data saat pertama dibuka)
+        const STORAGE_KEY_WORKS = 'ruang_singgah_works_v1';
+        const STORAGE_KEY_FOUNDER_PHOTO = 'ruang_singgah_founder_photo_v1';
+        const STORAGE_KEY_FOUNDER_BIO = 'ruang_singgah_founder_bio_v1';
+
+        const DEFAULT_FOUNDER_BIO = {
+            p1: 'Ruang Singgah lahir sebagai rumah bagi gagasan, karya sastra, rekaman lensa, serta catatan perjalanan yang memandang suatu daerah dan budaya dari sudut pandang yang berbeda. Setiap tulisan di sini dirangkai untuk memperkenalkan kekayaan cerita dan fakta-fakta menarik di balik tempat yang disinggahi.',
+            p2: 'Saat ini, ruang ini menjadi arsip karya pribadi yang dibagikan secara khusus kepada lingkaran pembaca terdekat—sembari merawat harapan agar kelak tumbuh menjadi ruang baca terbuka yang hangat bagi banyak penikmat sastra dan pejalan.'
+        };
+
+        // Definisi Kategori & Deskripsi Puitis
+        const CATEGORIES = [
+            {
+                id: 'Semua',
+                label: 'Semua',
+                eyebrow: 'Seluruh Koleksi',
+                title: 'Semua Ruang',
+                desc: 'Seluruh catatan, puisi, cerpen, rekaman lensa, dan jejak perjalanan karya Zunnoon Cakrabuana.',
+                emptyTitle: 'Ruang ini masih hening dan menanti kata pertama.',
+                emptyDesc: 'Belum ada tulisan atau potret yang diterbitkan di Ruang Singgah. Karya pertama dari Zunnoon Cakrabuana akan segera hadir di sini.'
+            },
+            {
+                id: 'Artikel',
+                label: 'Artikel',
+                eyebrow: 'Sastra Nonfiksi',
+                title: 'Ruang Artikel',
+                desc: 'Esai pemikiran, ulasan budaya, dan fakta-fakta menarik untuk memperluas cakrawala pembaca.',
+                emptyTitle: 'Belum ada artikel di ruang ini.',
+                emptyDesc: 'Lembaran esai dan fakta menarik dari Zunnoon Cakrabuana masih menanti untuk dituliskan di sini.'
+            },
+            {
+                id: 'Puisi',
+                label: 'Puisi',
+                eyebrow: 'Karya Fiksi • Bait',
+                title: 'Ruang Puisi',
+                desc: 'Untaian diksi, metafora, dan endapan rasa yang dirangkai dalam bait-bait sunyi.',
+                emptyTitle: 'Belum ada puisi yang singgah di sini.',
+                emptyDesc: 'Bait-bait pertama dari Zunnoon Cakrabuana akan segera menemukan rumahnya di ruang ini.'
+            },
+            {
+                id: 'Cerpen',
+                label: 'Cerpen',
+                eyebrow: 'Karya Fiksi • Prosa',
+                title: 'Ruang Cerpen',
+                desc: 'Kisah-kisah pendek tentang manusia, pertemuan, dan potongan kehidupan.',
+                emptyTitle: 'Belum ada cerita pendek di ruang ini.',
+                emptyDesc: 'Kisah rekaan pertama karya Zunnoon Cakrabuana akan segera hadir menemani waktu senggangmu.'
+            },
+            {
+                id: 'Fotografi',
+                label: 'Fotografi',
+                eyebrow: 'Rekaman Lensa',
+                title: 'Ruang Fotografi',
+                desc: 'Potret-potret pilihan yang membekukan cahaya, ekspresi, dan cerita di balik bingkai.',
+                emptyTitle: 'Belum ada bingkai foto di galeri ini.',
+                emptyDesc: 'Rekaman lensa pribadi milik Zunnoon Cakrabuana akan segera dipajang di ruang ini.'
+            },
+            {
+                id: 'Traveling',
+                label: 'Traveling',
+                eyebrow: 'Perjalanan & Sudut Pandang',
+                title: 'Ruang Traveling',
+                desc: 'Menceritakan suatu daerah, budaya, dan sisi lain tempat dari sudut pandang (POV) yang berbeda.',
+                emptyTitle: 'Belum ada catatan perjalanan di ruang ini.',
+                emptyDesc: 'Kisah tentang daerah, budaya, dan sudut pandang unik dari perjalanan Zunnoon Cakrabuana akan segera hadir di sini.'
+            }
+        ];
+
+        // State Aplikasi
+        let works = [];
+        let activeCategory = 'Semua';
+        let currentUploadedPhotoBase64 = '';
+        let activeReaderWorkId = null;
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            initDateDisplay();
+            loadWorksFromStorage();
+            loadFounderPhotoFromStorage();
+            loadFounderBioFromStorage();
+            renderCategoryNav();
+            renderWorks();
+        });
+
+        // Menampilkan Tanggal Klasik di Header & Tahun di Footer
+        function initDateDisplay() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date-display').textContent = now.toLocaleDateString('id-ID', options);
+            document.getElementById('footer-year').textContent = now.getFullYear();
+        }
+
+        // Memuat data karya dari localStorage (Default: array kosong [])
+        function loadWorksFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_WORKS);
+                works = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(works)) works = [];
+            } catch (e) {
+                console.error('Gagal memuat karya:', e);
+                works = [];
+            }
+        }
+
+        // Menyimpan data karya ke localStorage
+        function saveWorksToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_WORKS, JSON.stringify(works));
+                return true;
+            } catch (e) {
+                showToast('Penyimpanan penuh. Coba gunakan ukuran foto yang lebih ringkas.', 'error');
+                return false;
+            }
+        }
+
+        // Memuat foto profil Zulun Cakrawana jika pernah diunggah
+        function loadFounderPhotoFromStorage() {
+            try {
+                const photo = localStorage.getItem(STORAGE_KEY_FOUNDER_PHOTO);
+                const imgEl = document.getElementById('founder-photo-img');
+                const placeholderEl = document.getElementById('founder-photo-placeholder');
+                const removeBtn = document.getElementById('remove-founder-photo-btn');
+
+                if (photo) {
+                    imgEl.src = photo;
+                    imgEl.classList.remove('hidden');
+                    placeholderEl.classList.add('hidden');
+                    removeBtn.classList.remove('hidden');
+                } else {
+                    imgEl.src = '';
+                    imgEl.classList.add('hidden');
+                    placeholderEl.classList.remove('hidden');
+                    removeBtn.classList.add('hidden');
+                }
+            } catch (e) {
+                console.error('Gagal memuat foto profil:', e);
+            }
+        }
+
+        // Kompresi gambar ringan sebelum disimpan ke localStorage agar muat banyak karya
+        function compressImageFile(file, maxWidth = 1200, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Unggah Foto Profil Founder
+        async function handleFounderPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const compressedDataUrl = await compressImageFile(file, 600, 0.85);
+                localStorage.setItem(STORAGE_KEY_FOUNDER_PHOTO, compressedDataUrl);
+                loadFounderPhotoFromStorage();
+                showToast('Potret profil Zunnoon Cakrabuana berhasil dipasang.');
+            } catch (err) {
+                showToast('Gagal memproses foto. Silakan pilih file gambar lain.', 'error');
+            }
+            event.target.value = '';
+        }
+
+        // Hapus Foto Profil Founder (Kembali ke Bingkai Kosong Klasik)
+        function removeFounderPhoto() {
+            localStorage.removeItem(STORAGE_KEY_FOUNDER_PHOTO);
+            loadFounderPhotoFromStorage();
+            showToast('Potret profil dihapus.');
+        }
+
+        // Memuat & Menyunting Bio Singkat Founder
+        function loadFounderBioFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_FOUNDER_BIO);
+                const bio = saved ? JSON.parse(saved) : DEFAULT_FOUNDER_BIO;
+                document.getElementById('founder-bio-paragraph-1').textContent = bio.p1 || DEFAULT_FOUNDER_BIO.p1;
+                document.getElementById('founder-bio-paragraph-2').textContent = bio.p2 || DEFAULT_FOUNDER_BIO.p2;
+            } catch (e) {
+                console.error('Gagal memuat bio:', e);
+            }
+        }
+
+        function toggleFounderBioEditor(forceState = null) {
+            const displayEl = document.getElementById('founder-bio-display');
+            const editorEl = document.getElementById('founder-bio-editor');
+            const toggleBtn = document.getElementById('edit-bio-toggle-btn');
+
+            const shouldOpen = forceState !== null ? forceState : editorEl.classList.contains('hidden');
+            if (shouldOpen) {
+                document.getElementById('bio-input-1').value = document.getElementById('founder-bio-paragraph-1').textContent.trim();
+                document.getElementById('bio-input-2').value = document.getElementById('founder-bio-paragraph-2').textContent.trim();
+                displayEl.classList.add('hidden');
+                editorEl.classList.remove('hidden');
+                toggleBtn.classList.add('hidden');
+            } else {
+                displayEl.classList.remove('hidden');
+                editorEl.classList.add('hidden');
+                toggleBtn.classList.remove('hidden');
+            }
+        }
+
+        function saveFounderBio() {
+            const p1 = document.getElementById('bio-input-1').value.trim() || DEFAULT_FOUNDER_BIO.p1;
+            const p2 = document.getElementById('bio-input-2').value.trim() || DEFAULT_FOUNDER_BIO.p2;
+            localStorage.setItem(STORAGE_KEY_FOUNDER_BIO, JSON.stringify({ p1, p2 }));
+            loadFounderBioFromStorage();
+            toggleFounderBioEditor(false);
+            showToast('Bio profil Zunnoon Cakrabuana berhasil diperbarui.');
+        }
+
+        // Render Navigasi Kategori
+        function renderCategoryNav() {
+            const navContainer = document.getElementById('category-nav');
+            if (!navContainer) return;
+            navContainer.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat.id === activeCategory;
+                const count = cat.id === 'Semua' 
+                    ? works.length 
+                    : works.filter(w => w.category === cat.id).length;
+
+                return `
+                    <li>
+                        <button onclick="filterCategory('${cat.id}')"
+                            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 ${
+                                isActive 
+                                ? 'bg-terracotta text-paper-light shadow-xs' 
+                                : 'text-ink-muted hover:text-ink hover:bg-paper-dark/60'
+                            }">
+                            <span>${cat.label}</span>
+                            ${count > 0 ? `<span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-paper-light/20 text-paper-light' : 'bg-paper-dark text-ink-muted'}">${count}</span>` : ''}
+                        </button>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // Ganti Kategori Aktif
+        function filterCategory(categoryId) {
+            activeCategory = categoryId;
+            const catInfo = CATEGORIES.find(c => c.id === categoryId) || CATEGORIES[0];
+
+            document.getElementById('section-eyebrow').textContent = catInfo.eyebrow;
+            document.getElementById('section-title').textContent = catInfo.title;
+            document.getElementById('section-desc').textContent = catInfo.desc;
+
+            renderCategoryNav();
+            renderWorks();
+        }
+
+        // Render Daftar Karya atau Empty State Klasik
+        function renderWorks() {
+            const container = document.getElementById('works-container');
+            const counterEl = document.getElementById('works-counter');
+            const catInfo = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
+
+            const filtered = activeCategory === 'Semua'
+                ? works
+                : works.filter(w => w.category === activeCategory);
+
+            counterEl.textContent = `${filtered.length} Karya Tersimpan`;
+
+            // EMPTY STATE (Jika belum ada karya — tanpa dummy content sama sekali)
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-paper-light/80 border border-dashed border-paper-border rounded-2xl px-6 py-16 sm:py-20 text-center max-w-2xl mx-auto animate-fade-in">
+                        <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-antique-light border border-antique-gold/30 flex items-center justify-center text-antique-gold">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+                            ${catInfo.emptyTitle}
+                        </h3>
+                        <p class="font-serif italic text-sm sm:text-base text-ink-muted mt-2.5 max-w-md mx-auto leading-relaxed">
+                            ${catInfo.emptyDesc}
+                        </p>
+                        <div class="mt-7">
+                            <button onclick="${activeCategory === 'Semua' ? 'openCategorySelector()' : `openEditor('${activeCategory}')`}"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-paper-light text-xs sm:text-sm font-medium shadow-xs transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                <span>${activeCategory === 'Semua' ? 'Mulai Menulis Karya Pertama' : `Tulis ${activeCategory} Pertama`}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // RENDER DAFTAR KARYA MILIK ZULUN
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
+                    ${filtered.map(work => createWorkCardHTML(work)).join('')}
+                </div>
+            `;
+        }
+
+        // Membuat Kartu Karya Editorial
+        function createWorkCardHTML(work) {
+            const formattedDate = new Date(work.createdAt).toLocaleDateString('id-ID', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            // Potongan ringkasan teks bersih
+            const excerpt = work.subtitle 
+                ? work.subtitle 
+                : work.content.replace(/\n+/g, ' ').slice(0, 140) + (work.content.length > 140 ? '...' : '');
+
+            return `
+                <article onclick="openReader('${work.id}')"
+                    class="group bg-paper-light border border-paper-border hover:border-terracotta/70 rounded-2xl overflow-hidden shadow-card hover:shadow-editorial transition-all duration-300 flex flex-col cursor-pointer">
+                    
+                    ${work.photo ? `
+                        <div class="aspect-[16/10] w-full overflow-hidden bg-paper-dark border-b border-paper-border relative">
+                            <img src="${work.photo}" alt="${escapeHTML(work.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-paper-light/95 backdrop-blur-xs text-[11px] font-semibold text-terracotta border border-paper-border">
+                                ${work.category}
+                            </span>
+                        </div>
+                    ` : `
+                        <div class="px-6 pt-6 pb-0 flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-antique-light text-[11px] font-semibold text-terracotta border border-antique-gold/30">
+                                ${work.category}
+                            </span>
+                            <span class="text-[11px] text-ink-subtle font-serif italic">${formattedDate}</span>
+                        </div>
+                    `}
+
+                    <div class="p-6 flex-grow flex flex-col">
+                        ${work.photo ? `<span class="text-[11px] text-ink-subtle font-serif italic mb-1.5">${formattedDate}</span>` : ''}
+                        
+                        ${work.category === 'Traveling' && (work.location || work.pov) ? `
+                            <div class="mb-2 flex flex-wrap gap-1.5">
+                                ${work.location ? `<span class="text-[11px] px-2 py-0.5 rounded bg-paper border border-paper-border text-ink-muted">&#9906; ${escapeHTML(work.location)}</span>` : ''}
+                                ${work.pov ? `<span class="text-[11px] px-2 py-0.5 rounded bg-antique-light text-antique-gold font-medium">POV: ${escapeHTML(work.pov)}</span>` : ''}
+                            </div>
+                        ` : ''}
+
+                        <h3 class="font-display text-2xl font-bold text-ink group-hover:text-terracotta transition-colors leading-snug">
+                            ${escapeHTML(work.title)}
+                        </h3>
+
+                        <p class="font-serif text-sm text-ink-muted mt-2.5 line-clamp-3 leading-relaxed ${work.category === 'Puisi' ? 'italic' : ''}">
+                            ${escapeHTML(excerpt)}
+                        </p>
+
+                        <div class="mt-auto pt-5 flex items-center justify-between border-t border-paper-border/60 text-xs">
+                            <span class="text-ink-subtle">Zunnoon Cakrabuana</span>
+                            <span class="font-medium text-terracotta group-hover:translate-x-0.5 transition-transform">
+                                Baca selengkapnya &rarr;
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // =====================================================================
+        // NAVIGASI MODAL & EDITOR
+        // =====================================================================
+        function openCategorySelector() {
+            document.getElementById('selector-modal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            if (modalId === 'reader-modal') {
+                cancelDeleteWork();
+            }
+        }
+
+        function backToCategorySelector() {
+            closeModal('editor-modal');
+            openCategorySelector();
+        }
+
+        // Buka Form Editor Sesuai Tema yang Dipilih
+        function openEditor(category, workToEdit = null) {
+            closeModal('selector-modal');
+            
+            // Reset Form
+            document.getElementById('work-form').reset();
+            currentUploadedPhotoBase64 = '';
+            clearWorkPhotoUI();
+
+            document.getElementById('work-category').value = category;
+            document.getElementById('editor-category-badge').textContent = category;
+
+            // Atur tampilan field khusus sesuai kategori
+            const travelingFields = document.getElementById('traveling-fields');
+            const poemFields = document.getElementById('poem-fields');
+            const photoReqLabel = document.getElementById('photo-requirement-label');
+            const contentFieldLabel = document.getElementById('content-field-label');
+            const locationInput = document.getElementById('work-location');
+            const povInput = document.getElementById('work-pov');
+
+            travelingFields.classList.add('hidden');
+            travelingFields.classList.remove('grid');
+            poemFields.classList.add('hidden');
+            locationInput.required = false;
+            povInput.required = false;
+
+            if (category === 'Traveling') {
+                travelingFields.classList.remove('hidden');
+                travelingFields.classList.add('grid');
+                locationInput.required = true;
+                povInput.required = true;
+                photoReqLabel.textContent = '(sangat disarankan untuk potret perjalanan)';
+                contentFieldLabel.textContent = 'Kisah Perjalanan & Sudut Pandang';
+            } else if (category === 'Fotografi') {
+                photoReqLabel.textContent = '(utama untuk karya fotografi)';
+                contentFieldLabel.textContent = 'Cerita di Balik Bingkai Foto';
+            } else if (category === 'Puisi') {
+                poemFields.classList.remove('hidden');
+                photoReqLabel.textContent = '(opsional)';
+                contentFieldLabel.textContent = 'Bait-Bait Puisi';
+            } else if (category === 'Cerpen') {
+                photoReqLabel.textContent = '(opsional)';
+                contentFieldLabel.textContent = 'Naskah Cerita Pendek';
+            } else {
+                photoReqLabel.textContent = '(opsional)';
+                contentFieldLabel.textContent = 'Isi Artikel / Esai';
+            }
+
+            // Jika Mode Edit Karya Lama
+            if (workToEdit) {
+                document.getElementById('work-id').value = workToEdit.id;
+                document.getElementById('editor-mode-label').textContent = 'Menyunting Karya';
+                document.getElementById('editor-modal-title').textContent = `Edit ${category}`;
+                document.getElementById('back-to-selector-btn').classList.add('hidden');
+
+                document.getElementById('work-title').value = workToEdit.title;
+                document.getElementById('work-subtitle').value = workToEdit.subtitle || '';
+                document.getElementById('work-content').value = workToEdit.content;
+
+                if (category === 'Traveling') {
+                    locationInput.value = workToEdit.location || '';
+                    povInput.value = workToEdit.pov || '';
+                }
+
+                if (category === 'Puisi' && workToEdit.poemAlign) {
+                    const radio = document.querySelector(`input[name="poem-align"][value="${workToEdit.poemAlign}"]`);
+                    if (radio) radio.checked = true;
+                }
+
+                if (workToEdit.photo) {
+                    currentUploadedPhotoBase64 = workToEdit.photo;
+                    showWorkPhotoPreview(workToEdit.photo, workToEdit.photoCaption || '');
+                }
+            } else {
+                document.getElementById('work-id').value = '';
+                document.getElementById('editor-mode-label').textContent = 'Karya Baru';
+                document.getElementById('editor-modal-title').textContent = `Tulis ${category}`;
+                document.getElementById('back-to-selector-btn').classList.remove('hidden');
+            }
+
+            document.getElementById('editor-modal').classList.remove('hidden');
+        }
+
+        // Unggah Foto Karya Pribadi
+        async function handleWorkPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const compressedDataUrl = await compressImageFile(file, 1280, 0.82);
+                currentUploadedPhotoBase64 = compressedDataUrl;
+                showWorkPhotoPreview(compressedDataUrl, document.getElementById('work-photo-caption').value);
+                showToast('Foto pribadi siap dilampirkan.');
+            } catch (e) {
+                showToast('Gagal memuat foto. Pastikan format gambar valid.', 'error');
+            }
+            event.target.value = '';
+        }
+
+        function showWorkPhotoPreview(src, caption) {
+            const wrapper = document.getElementById('work-photo-preview-wrapper');
+            const img = document.getElementById('work-photo-preview');
+            const captionInput = document.getElementById('work-photo-caption');
+            const clearBtn = document.getElementById('clear-work-photo-btn');
+
+            img.src = src;
+            captionInput.value = caption;
+            wrapper.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+        }
+
+        function clearWorkPhotoUI() {
+            document.getElementById('work-photo-preview-wrapper').classList.add('hidden');
+            document.getElementById('work-photo-preview').src = '';
+            document.getElementById('work-photo-caption').value = '';
+            document.getElementById('clear-work-photo-btn').classList.add('hidden');
+        }
+
+        function clearWorkPhoto() {
+            currentUploadedPhotoBase64 = '';
+            clearWorkPhotoUI();
+        }
+
+        // Simpan / Terbitkan Karya
+        function saveWork(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('work-id').value;
+            const category = document.getElementById('work-category').value;
+            const title = document.getElementById('work-title').value.trim();
+            const subtitle = document.getElementById('work-subtitle').value.trim();
+            const content = document.getElementById('work-content').value.trim();
+            const photoCaption = document.getElementById('work-photo-caption').value.trim();
+
+            if (!title || !content) {
+                showToast('Judul dan isi tulisan wajib diisi.', 'error');
+                return;
+            }
+
+            if (category === 'Fotografi' && !currentUploadedPhotoBase64) {
+                showToast('Untuk bagan Fotografi, silakan unggah foto pribadimu terlebih dahulu.', 'error');
+                return;
+            }
+
+            const workData = {
+                id: id || 'rs_' + Date.now(),
+                category,
+                title,
+                subtitle,
+                content,
+                photo: currentUploadedPhotoBase64 || null,
+                photoCaption: currentUploadedPhotoBase64 ? photoCaption : '',
+                location: category === 'Traveling' ? document.getElementById('work-location').value.trim() : '',
+                pov: category === 'Traveling' ? document.getElementById('work-pov').value.trim() : '',
+                poemAlign: category === 'Puisi' ? (document.querySelector('input[name="poem-align"]:checked')?.value || 'left') : 'left',
+                author: 'Zunnoon Cakrabuana',
+                createdAt: id ? (works.find(w => w.id === id)?.createdAt || new Date().toISOString()) : new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            if (id) {
+                const index = works.findIndex(w => w.id === id);
+                if (index !== -1) works[index] = workData;
+            } else {
+                works.unshift(workData);
+            }
+
+            if (saveWorksToStorage()) {
+                closeModal('editor-modal');
+                filterCategory(category);
+                showToast(id ? 'Perubahan karya berhasil disimpan.' : 'Karya berhasil diterbitkan ke Ruang Singgah.');
+            }
+        }
+
+        // =====================================================================
+        // READER VIEW (BACA KARYA, SALIN NASKAH, EDIT, HAPUS)
+        // =====================================================================
+        function openReader(workId) {
+            const work = works.find(w => w.id === workId);
+            if (!work) return;
+
+            activeReaderWorkId = workId;
+            cancelDeleteWork();
+
+            const formattedDate = new Date(work.createdAt).toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            // Format paragraf / bait puisi
+            let formattedContentHTML = '';
+            if (work.category === 'Puisi') {
+                const alignClass = work.poemAlign === 'center' ? 'text-center' : 'text-left';
+                const stanzas = work.content.split(/\n\s*\n/);
+                formattedContentHTML = `
+                    <div class="font-serif text-base sm:text-lg leading-loose text-ink space-y-6 ${alignClass} max-w-xl mx-auto">
+                        ${stanzas.map(stanza => `<p class="whitespace-pre-line">${escapeHTML(stanza)}</p>`).join('')}
+                    </div>
+                `;
+            } else {
+                const paragraphs = work.content.split(/\n+/).filter(p => p.trim() !== '');
+                formattedContentHTML = `
+                    <div class="font-serif text-base sm:text-[17px] leading-[1.85] text-ink/95 space-y-5">
+                        ${paragraphs.map((p, idx) => `<p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>`).join('')}
+                    </div>
+                `;
+            }
+
+            const readerBody = document.getElementById('reader-body');
+            readerBody.innerHTML = `
+                <header class="text-center max-w-2xl mx-auto mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-antique-light border border-antique-gold/30 text-terracotta text-xs font-semibold mb-4">
+                        <span>${work.category}</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-ink leading-tight">
+                        ${escapeHTML(work.title)}
+                    </h1>
+
+                    ${work.subtitle ? `
+                        <p class="font-serif italic text-base sm:text-lg text-ink-muted mt-3 leading-relaxed">
+                            “${escapeHTML(work.subtitle)}”
+                        </p>
+                    ` : ''}
+
+                    ${work.category === 'Traveling' && (work.location || work.pov) ? `
+                        <div class="mt-5 p-3.5 rounded-xl bg-paper border border-paper-border inline-flex flex-wrap items-center justify-center gap-3 text-xs">
+                            ${work.location ? `<span class="font-medium text-ink"><strong>Daerah:</strong> ${escapeHTML(work.location)}</span>` : ''}
+                            ${work.location && work.pov ? `<span class="text-paper-border">|</span>` : ''}
+                            ${work.pov ? `<span class="font-medium text-terracotta"><strong>Sudut Pandang:</strong> ${escapeHTML(work.pov)}</span>` : ''}
+                        </div>
+                    ` : ''}
+
+                    <div class="mt-5 pt-4 border-t border-paper-border/70 text-xs text-ink-subtle flex items-center justify-center gap-2">
+                        <span>Oleh <strong class="text-ink">Zunnoon Cakrabuana</strong></span>
+                        <span>&bull;</span>
+                        <span>${formattedDate}</span>
+                    </div>
+                </header>
+
+                ${work.photo ? `
+                    <figure class="my-8">
+                        <div class="rounded-xl overflow-hidden border border-paper-border bg-paper-dark shadow-sm">
+                            <img src="${work.photo}" alt="${escapeHTML(work.title)}" class="w-full max-h-[560px] object-contain mx-auto">
+                        </div>
+                        ${work.photoCaption ? `
+                            <figcaption class="mt-2.5 text-center font-serif italic text-xs sm:text-sm text-ink-muted">
+                                ${escapeHTML(work.photoCaption)}
+                            </figcaption>
+                        ` : ''}
+                    </figure>
+                ` : ''}
+
+                <div class="mt-8">
+                    ${formattedContentHTML}
+                </div>
+            `;
+
+            document.getElementById('reader-modal').classList.remove('hidden');
+        }
+
+        function editCurrentWork() {
+            const work = works.find(w => w.id === activeReaderWorkId);
+            if (!work) return;
+            closeModal('reader-modal');
+            openEditor(work.category, work);
+        }
+
+        function requestDeleteWork() {
+            document.getElementById('delete-confirm-bar').classList.remove('hidden');
+        }
+
+        function cancelDeleteWork() {
+            document.getElementById('delete-confirm-bar').classList.add('hidden');
+        }
+
+        function confirmDeleteWork() {
+            if (!activeReaderWorkId) return;
+            works = works.filter(w => w.id !== activeReaderWorkId);
+            saveWorksToStorage();
+            closeModal('reader-modal');
+            renderCategoryNav();
+            renderWorks();
+            showToast('Karya telah dihapus.');
+        }
+
+        // Salin Teks Karya ke Clipboard agar mudah dibagikan ke lingkaran terdekat
+        function copyWorkToShare() {
+            const work = works.find(w => w.id === activeReaderWorkId);
+            if (!work) return;
+
+            let shareText = `RUANG SINGGAH — ${work.category.toUpperCase()}\n`;
+            shareText += `“${work.title}”\n`;
+            if (work.subtitle) shareText += `${work.subtitle}\n`;
+            if (work.category === 'Traveling') {
+                if (work.location) shareText += `Daerah: ${work.location}\n`;
+                if (work.pov) shareText += `Sudut Pandang: ${work.pov}\n`;
+            }
+            shareText += `\n${work.content}\n\n`;
+            shareText += `— Zunnoon Cakrabuana (Ruang Singgah)\n`;
+            shareText += `IG & YouTube: @ZunnAdventure`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = shareText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Naskah disalin! Siap ditempel & dibagikan ke pembaca terdekat.');
+            } catch (err) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // =====================================================================
+        // EKSPOR & IMPOR ARSIP JSON
+        // =====================================================================
+        function openArchiveModal() {
+            document.getElementById('archive-modal').classList.remove('hidden');
+        }
+
+        function exportArchiveJSON() {
+            const archivePayload = {
+                site: 'Ruang Singgah',
+                founder: 'Zunnoon Cakrabuana',
+                social: {
+                    instagram: 'https://instagram.com/ZunnAdventure',
+                    youtube: 'https://youtube.com/@ZunnAdventure'
+                },
+                exportedAt: new Date().toISOString(),
+                founderPhoto: localStorage.getItem(STORAGE_KEY_FOUNDER_PHOTO) || null,
+                founderBio: JSON.parse(localStorage.getItem(STORAGE_KEY_FOUNDER_BIO) || 'null'),
+                works: works
+            };
+
+            const blob = new Blob([JSON.stringify(archivePayload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `arsip-ruang-singgah-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File arsip Ruang Singgah berhasil diunduh.');
+        }
+
+        function importArchiveJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.works)) {
+                        works = parsed.works;
+                        saveWorksToStorage();
+                        if (parsed.founderPhoto) {
+                            localStorage.setItem(STORAGE_KEY_FOUNDER_PHOTO, parsed.founderPhoto);
+                            loadFounderPhotoFromStorage();
+                        }
+                        if (parsed.founderBio) {
+                            localStorage.setItem(STORAGE_KEY_FOUNDER_BIO, JSON.stringify(parsed.founderBio));
+                            loadFounderBioFromStorage();
+                        }
+                        renderCategoryNav();
+                        renderWorks();
+                        closeModal('archive-modal');
+                        showToast(`Berhasil memulihkan ${works.length} karya dari arsip.`);
+                    } else {
+                        showToast('Format file arsip tidak dikenali.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file arsip JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // =====================================================================
+        // UTILITAS: ESCAPE HTML & TOAST NOTIFICATION
+        // =====================================================================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-900 text-paper-light' : 'bg-ink text-paper-light';
+            
+            toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg border border-paper-border/20 text-xs sm:text-sm font-medium animate-fade-in max-w-xs sm:max-w-sm`;
+            toast.textContent = message;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
